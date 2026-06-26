@@ -310,7 +310,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="btn-gradient inline-flex items-center justify-center rounded-xl px-6 py-3 text-white font-semibold shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#77bdda] disabled:opacity-70 disabled:cursor-not-allowed"
+                className="btn-gradient w-full sm:w-auto inline-flex items-center justify-center rounded-xl px-6 py-3 text-white font-semibold shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#77bdda] disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {isLoading ? 'Preparing Email...' : 'Send Message'}
               </button>
@@ -333,8 +333,8 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#c8e7f0] bg-white p-6 shadow-md">
-              <h3 className="text-lg font-semibold text-slate-950 mb-3">Ways to Connect</h3>
+            <div className="rounded-2xl border border-[#c8e7f0] dark:border-white/10 bg-white dark:bg-slate-900 p-6 shadow-md">
+              <h3 className="text-lg font-semibold text-slate-950 dark:text-white mb-3">Ways to Connect</h3>
               <div className="space-y-4">
                 <div className="rounded-xl border border-slate-200 p-4 bg-gradient-to-r from-[#f0f9fc] to-white">
                   <p className="text-sm font-semibold text-slate-950 mb-1">Email</p>
@@ -387,7 +387,7 @@ export default function Contact() {
         </div>
       </Section>
 
-      <Section id="location-map" className="py-12 md:py-16 bg-white">
+      <Section id="location-map" className="py-12 md:py-16 bg-white dark:bg-[#090d16]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10">
             <h2 className="text-2xl md:text-3xl font-semibold text-slate-950 mb-2">Our Location</h2>
@@ -441,9 +441,9 @@ export default function Contact() {
             </div>
 
             <aside className="space-y-6">
-              <div className="bg-gradient-to-br from-[#f0f9fc] via-white to-[#f5e6f3] rounded-2xl border border-[#c8e7f0] p-6 shadow-sm">
-                <h3 className="text-lg font-semibold text-slate-950 mb-4">Visit Us</h3>
-                <div className="space-y-4 text-sm text-slate-700">
+              <div className="bg-gradient-to-br from-[#f0f9fc] via-white to-[#f5e6f3] dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 rounded-2xl border border-[#c8e7f0] dark:border-white/10 p-6 shadow-sm">
+                <h3 className="text-lg font-semibold text-slate-950 dark:text-white mb-4">Visit Us</h3>
+                <div className="space-y-4 text-sm text-slate-700 dark:text-slate-300">
                   <div>
                     <p className="font-semibold text-slate-950 mb-1">Headquarters</p>
                     <p>United Kingdom</p>
@@ -457,8 +457,8 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border border-[#c8e7f0] p-6 shadow-sm">
-                <h3 className="text-lg font-semibold text-slate-950 mb-4">Quick Links</h3>
+              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#c8e7f0] dark:border-white/10 p-6 shadow-sm">
+                <h3 className="text-lg font-semibold text-slate-950 dark:text-white mb-4">Quick Links</h3>
                 <div className="space-y-3">
                   <a
                     href="mailto:Partners@symplicare-ai.co.uk"

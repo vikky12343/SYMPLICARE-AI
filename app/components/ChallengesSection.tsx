@@ -222,7 +222,7 @@ export default function ChallengesSection() {
         <div className="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-[#dff6ef]/40 dark:bg-emerald-900/5 blur-3xl" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}

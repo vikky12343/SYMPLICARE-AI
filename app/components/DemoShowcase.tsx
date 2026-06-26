@@ -148,7 +148,7 @@ export default function DemoShowcase() {
                   </div>
 
                   <div className="flex-1 bg-[#0f172a]/80 border border-white/10 rounded-xl p-4 flex flex-col relative group">
-                    <div className="absolute top-4 right-4 text-[10px] text-slate-500 font-mono">{typingText.split(' ').length} words</div>
+                    <div className="absolute top-4 right-4 text-[10px] text-slate-500 font-mono">{typingText.trim() ? typingText.trim().split(/\s+/).length : 0} words</div>
                     <span className="text-slate-500 block mb-3 text-[10px] uppercase font-bold tracking-widest">
                       Generated Clinical Note
                     </span>
@@ -157,7 +157,7 @@ export default function DemoShowcase() {
                       <span className="inline-block w-2 h-4 bg-[#5ba3c4] ml-1 animate-pulse align-middle" />
                     </p>
                     <div className="flex justify-end mt-4 pt-4 border-t border-white/10">
-                      <button className="bg-white text-slate-900 px-4 py-2 rounded-lg text-xs font-bold hover:bg-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ba3c4] focus-visible:ring-offset-2">
+                      <button type="button" title="Demo only" className="bg-white text-slate-900 px-4 py-2 rounded-lg text-xs font-bold hover:bg-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ba3c4] focus-visible:ring-offset-2 cursor-default opacity-80">
                         Review & Sign Off
                       </button>
                     </div>
@@ -180,7 +180,7 @@ export default function DemoShowcase() {
                       <h4 className="text-lg font-bold text-white tracking-tight">Home Overview</h4>
                       <p className="text-xs text-slate-400 mt-0.5">Real-time metrics for current shift</p>
                     </div>
-                    <button className="text-[10px] bg-white/10 border border-white/20 hover:bg-white/15 text-white px-3 py-1.5 rounded-lg font-medium transition-colors">
+                    <button type="button" title="Demo only" className="text-[10px] bg-white/10 border border-white/20 hover:bg-white/15 text-white px-3 py-1.5 rounded-lg font-medium transition-colors cursor-default opacity-60">
                       Export PDF
                     </button>
                   </div>
@@ -271,8 +271,9 @@ export default function DemoShowcase() {
                               </div>
                             </div>
                             <button
+                              type="button"
                               onClick={() => dismissAlert(alert.id)}
-                              className="px-3 py-1.5 bg-white/10 border border-white/10 hover:bg-white/20 text-[10px] font-bold text-white rounded-lg transition-all opacity-0 group-hover:opacity-100 flex-shrink-0"
+                              className="px-3 py-1.5 bg-white/10 border border-white/10 hover:bg-white/20 text-[10px] font-bold text-white rounded-lg transition-all flex-shrink-0"
                             >
                               Resolve
                             </button>

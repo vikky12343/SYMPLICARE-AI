@@ -110,7 +110,7 @@ export default function MobileNav() {
       {/* Mobile Side Navigation */}
       <aside
         id="mobile-side-navigation"
-        className={`fixed left-0 top-0 h-screen w-72 bg-white dark:bg-[#0f172a] border-r border-slate-200/50 dark:border-white/10 z-50 transform transition-transform duration-300 flex flex-col md:hidden ${
+        className={`fixed left-0 top-0 h-screen w-72 bg-white dark:bg-[#0f172a] border-r border-slate-200/50 dark:border-white/10 z-[60] transform transition-transform duration-300 flex flex-col md:hidden ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

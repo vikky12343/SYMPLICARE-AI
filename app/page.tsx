@@ -45,7 +45,7 @@ import {
 
 export default function Home() {
   return (
-    <div className="w-full bg-white dark:bg-[#090d16] transition-colors duration-300 mb-[72px] md:mb-0">
+    <div className="w-full bg-white dark:bg-[#090d16] transition-colors duration-300 mb-[88px] md:mb-0">
       {/* SECTION 1: HERO */}
       <Hero
         subtext="Automate data parsing, eliminate cognitive overload, and keep CQC evidence organised — every day, not just before an inspection."
