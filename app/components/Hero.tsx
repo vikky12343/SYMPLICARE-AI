@@ -371,8 +371,8 @@ export default function Hero({ subtext, subtextDetail, primaryCTA, secondaryCTA 
 
       {/* Mobile sticky CTA bar */}
       {showMobileCTA && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden mobile-cta-bar pb-safe">
-          <div className="bg-slate-900/95 backdrop-blur-xl border-t border-white/10 px-4 py-3 flex gap-3">
+        <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden mobile-cta-bar">
+          <div className="bg-slate-900/95 backdrop-blur-xl border-t border-white/10 px-4 pt-3 pb-3 flex gap-3">
             <a href={primaryCTA.href} className="btn-gradient flex-1 text-white py-3 rounded-xl font-semibold text-sm text-center touch-lift shadow-lg">
               Join Early Access →
             </a>
@@ -380,6 +380,8 @@ export default function Hero({ subtext, subtextDetail, primaryCTA, secondaryCTA 
               Call
             </a>
           </div>
+          {/* Safe-area spacer: fills the home-indicator zone on notch phones and Android gesture bar */}
+          <div className="bg-slate-900/95" style={{ height: 'env(safe-area-inset-bottom, 0px)', minHeight: 0 }} />
         </div>
       )}
     </>

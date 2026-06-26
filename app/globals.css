@@ -386,8 +386,8 @@ select:focus {
   to   { transform: translateY(0);    opacity: 1; }
 }
 .mobile-cta-bar {
-  animation: slideUpBar 0.5s cubic-bezier(0.16,1,0.3,1) both;
-  animation-delay: 1.2s;
+  /* No delay — React already waits 1200ms before rendering the element */
+  animation: slideUpBar 0.45s cubic-bezier(0.16,1,0.3,1) forwards;
 }
 
 /* Gradient animated headline */
