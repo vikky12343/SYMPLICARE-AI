@@ -39,7 +39,6 @@ import {
   Code2,
   Palette,
   ClipboardCheck,
-  TestTube2,
   CalendarCheck,
 } from 'lucide-react';
 
@@ -559,7 +558,7 @@ export default function Home() {
               {/* Pipeline visual */}
               <div className="space-y-3">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Compliance Pipeline</p>
-                <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-2">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                   {[
                     { label: 'Issued', free: true },
                     { label: 'Identified', free: true },
@@ -833,10 +832,10 @@ export default function Home() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
                 {[
-                  { icon: <Code2 className="w-4 h-4" />, role: 'Full Stack Developer', type: 'Remote', iconBg: 'bg-sky-100 dark:bg-sky-900/40', iconColor: 'text-sky-600 dark:text-sky-400', badge: 'bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300' },
-                  { icon: <Palette className="w-4 h-4" />, role: 'UX / UI Designer', type: 'Remote', iconBg: 'bg-violet-100 dark:bg-violet-900/40', iconColor: 'text-violet-600 dark:text-violet-400', badge: 'bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300' },
-                  { icon: <ClipboardCheck className="w-4 h-4" />, role: 'Operations Lead', type: 'Hybrid', iconBg: 'bg-pink-100 dark:bg-pink-900/40', iconColor: 'text-pink-600 dark:text-pink-400', badge: 'bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-300' },
-                  { icon: <TestTube2 className="w-4 h-4" />, role: 'QA Engineer', type: 'Remote', iconBg: 'bg-emerald-100 dark:bg-emerald-900/40', iconColor: 'text-emerald-600 dark:text-emerald-400', badge: 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300' },
+                  { icon: <Code2 className="w-4 h-4" />, role: 'Full Stack Developer', type: 'Full-time', iconBg: 'bg-sky-100 dark:bg-sky-900/40', iconColor: 'text-sky-600 dark:text-sky-400', badge: 'bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300' },
+                  { icon: <Palette className="w-4 h-4" />, role: 'UX / UI Designer', type: 'Full-time', iconBg: 'bg-violet-100 dark:bg-violet-900/40', iconColor: 'text-violet-600 dark:text-violet-400', badge: 'bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300' },
+                  { icon: <ClipboardCheck className="w-4 h-4" />, role: 'Care Operations Consultant', type: 'Full-time', iconBg: 'bg-pink-100 dark:bg-pink-900/40', iconColor: 'text-pink-600 dark:text-pink-400', badge: 'bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-300' },
+                  { icon: <Target className="w-4 h-4" />, role: 'Product Manager', type: 'Full-time', iconBg: 'bg-emerald-100 dark:bg-emerald-900/40', iconColor: 'text-emerald-600 dark:text-emerald-400', badge: 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-100 dark:border-white/8 bg-slate-50 dark:bg-slate-800/50 hover:border-slate-300 dark:hover:border-white/20 hover:shadow-sm transition-all duration-200 group">
                     <span className={`w-9 h-9 rounded-xl ${item.iconBg} ${item.iconColor} flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-200`}>{item.icon}</span>

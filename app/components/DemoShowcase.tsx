@@ -9,9 +9,9 @@ type TabType = 'doc' | 'dash' | 'alerts';
 export default function DemoShowcase() {
   const [activeTab, setActiveTab] = useState<TabType>('doc');
   const [alerts, setAlerts] = useState([
-    { id: 1, type: 'incident', text: '⚠️ Slip incident logged in Room 14 (Awaiting check)', time: '3m ago', urgency: 'high' },
-    { id: 2, type: 'compliance', text: '📋 Weekly water temperature log overdue', time: '14m ago', urgency: 'medium' },
-    { id: 3, type: 'task', text: '🔔 Morning shift handover report signed off', time: '22m ago', urgency: 'success' },
+    { id: 1, type: 'incident', text: 'Slip incident logged in Room 14 — awaiting manager check', time: '3m ago', urgency: 'high' },
+    { id: 2, type: 'compliance', text: 'Weekly water temperature log overdue — action required', time: '14m ago', urgency: 'medium' },
+    { id: 3, type: 'task', text: 'Morning shift handover report signed off successfully', time: '22m ago', urgency: 'success' },
   ]);
 
   const [typingText, setTypingText] = useState('');
@@ -43,9 +43,9 @@ export default function DemoShowcase() {
 
   const resetAlerts = () => {
     setAlerts([
-      { id: 1, type: 'incident', text: '⚠️ Slip incident logged in Room 14 (Awaiting check)', time: '3m ago', urgency: 'high' },
-      { id: 2, type: 'compliance', text: '📋 Weekly water temperature log overdue', time: '14m ago', urgency: 'medium' },
-      { id: 3, type: 'task', text: '🔔 Morning shift handover report signed off', time: '22m ago', urgency: 'success' },
+      { id: 1, type: 'incident', text: 'Slip incident logged in Room 14 — awaiting manager check', time: '3m ago', urgency: 'high' },
+      { id: 2, type: 'compliance', text: 'Weekly water temperature log overdue — action required', time: '14m ago', urgency: 'medium' },
+      { id: 3, type: 'task', text: 'Morning shift handover report signed off successfully', time: '22m ago', urgency: 'success' },
     ]);
   };
 

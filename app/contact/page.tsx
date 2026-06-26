@@ -115,23 +115,30 @@ export default function Contact() {
               </p>
             </div>
 
-            {submitted && (
+            {submitted ? (
               <div
                 role="status"
-                className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-emerald-900 text-sm animate-scale-in flex flex-col gap-1.5"
+                className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 text-emerald-900 text-sm animate-scale-in flex flex-col gap-3"
               >
-                <div className="font-bold flex items-center gap-2 text-base text-emerald-800">
-                  <span className="text-xl">✓</span> Message Sent Successfully!
+                <div className="font-bold flex items-center gap-2 text-lg text-emerald-800">
+                  <span className="text-2xl">✓</span> Message Sent Successfully!
                 </div>
                 <p className="font-light text-slate-700 leading-relaxed">
                   Thank you! Your message has been sent directly to our inbox at <strong>Partners@symplicare-ai.co.uk</strong>. We will review your requirements and get back to you shortly.
                 </p>
-                <p className="text-xs text-slate-500 font-semibold italic mt-1 bg-white/50 px-3 py-1.5 rounded-lg border border-emerald-100/60 w-max">
-                  *Note: First-time submissions may require confirmation. Please check your inbox/junk folder if needed.
+                <p className="text-xs text-slate-500 font-semibold italic bg-white/50 px-3 py-1.5 rounded-lg border border-emerald-100/60 w-fit">
+                  First-time submissions may require email confirmation — check your inbox/junk folder.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="mt-1 text-sm font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-900 transition-colors w-fit"
+                >
+                  Send another message →
+                </button>
               </div>
-            )}
-
+            ) : (
+              <>
             {submitError && (
               <div
                 role="alert"
@@ -315,6 +322,8 @@ export default function Contact() {
                 {isLoading ? 'Preparing Email...' : 'Send Message'}
               </button>
             </form>
+              </>
+            )}
           </div>
 
           <aside className="lg:col-span-2 space-y-5 animate-fade-right">
@@ -387,7 +396,7 @@ export default function Contact() {
         </div>
       </Section>
 
-      <Section id="location-map" className="py-12 md:py-16 bg-white dark:bg-[#090d16]">
+      <Section id="location-map" className="bg-white dark:bg-[#090d16]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10">
             <h2 className="text-2xl md:text-3xl font-semibold text-slate-950 mb-2">Our Location</h2>

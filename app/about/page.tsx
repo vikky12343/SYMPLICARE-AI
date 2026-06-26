@@ -28,13 +28,13 @@ export default function About() {
   const [isHoveredHero, setIsHoveredHero] = useState(false);
 
   useEffect(() => {
+    if (!isHoveredHero) return;
     const handleMouseMove = (e: MouseEvent) => {
-      if (!isHoveredHero) return;
       const x = (e.clientX - window.innerWidth / 2) / 45;
       const y = (e.clientY - window.innerHeight / 2) / 45;
       setCoords({ x, y });
     };
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [isHoveredHero]);
 
@@ -74,7 +74,7 @@ export default function About() {
       
       {/* HERO SECTION */}
       <section 
-        className="relative py-28 md:py-36 bg-gradient-to-br from-[#0f172a] via-[#0c2340] to-[#1e1b4b] overflow-hidden flex items-center justify-center min-h-[50vh]"
+        className="relative py-16 md:py-28 bg-gradient-to-br from-[#0f172a] via-[#0c2340] to-[#1e1b4b] overflow-hidden flex items-center justify-center min-h-[40vh]"
         onMouseEnter={() => setIsHoveredHero(true)}
         onMouseLeave={() => {
           setIsHoveredHero(false);

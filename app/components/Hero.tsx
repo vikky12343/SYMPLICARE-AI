@@ -74,9 +74,8 @@ export default function Hero({ subtext, subtextDetail, primaryCTA, secondaryCTA 
   }, []);
 
   const handleImageMouseLeave = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const card = e.currentTarget;
-    card.style.setProperty('--rx', '0deg');
-    card.style.setProperty('--ry', '0deg');
+    e.currentTarget.style.setProperty('--rx', '0deg');
+    e.currentTarget.style.setProperty('--ry', '0deg');
   }, []);
 
   return (

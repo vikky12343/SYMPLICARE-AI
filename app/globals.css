@@ -467,8 +467,6 @@ select:focus {
   animation: shimmerMove 3s linear infinite;
 }
 
-/* Mobile-safe padding for bottom */
-.pb-safe { padding-bottom: env(safe-area-inset-bottom, 16px); }
 
 /* Section divider wave */
 .wave-divider {
