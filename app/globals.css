@@ -323,9 +323,11 @@ select:focus {
 }
 
 /* Glowing card outline */
-.glow-card-interactive {
-  position: relative;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+@layer components {
+  .glow-card-interactive {
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
 }
 .glow-card-interactive::after {
   content: '';
@@ -343,8 +345,10 @@ select:focus {
 }
 
 /* Premium signature hand-written underline effect */
-.signature-underline {
-  position: relative;
+@layer components {
+  .signature-underline {
+    position: relative;
+  }
 }
 .signature-underline::after {
   content: '';
@@ -423,14 +427,16 @@ select:focus {
 .chevron-rotate.open { transform: rotate(180deg); }
 
 /* Step connector line on mobile */
-.step-connector-v {
-  position: absolute;
-  left: 50%;
-  bottom: -2rem;
-  width: 2px;
-  height: 2rem;
-  background: linear-gradient(to bottom, #5ba3c4, transparent);
-  transform: translateX(-50%);
+@layer components {
+  .step-connector-v {
+    position: absolute;
+    left: 50%;
+    bottom: -2rem;
+    width: 2px;
+    height: 2rem;
+    background: linear-gradient(to bottom, #5ba3c4, transparent);
+    transform: translateX(-50%);
+  }
 }
 
 /* Floating badge animation */
@@ -469,10 +475,12 @@ select:focus {
 
 
 /* Section divider wave */
-.wave-divider {
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
+@layer components {
+  .wave-divider {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+  }
 }
 
 /* ─── Advanced Level CSS ─────────────────────────────────────── */
@@ -500,17 +508,21 @@ select:focus {
 .tilt-card-inner { transform: translateZ(20px); }
 
 /* Mouse spotlight effect */
-.spotlight {
-  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(91,163,196,0.08), transparent 50%);
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  transition: background 0.1s ease;
+@layer components {
+  .spotlight {
+    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(91,163,196,0.08), transparent 50%);
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    transition: background 0.1s ease;
+  }
 }
 
 /* Image zoom on hover */
-.img-zoom-wrap { overflow: hidden; }
+@layer components {
+  .img-zoom-wrap { overflow: hidden; }
+}
 .img-zoom-wrap img {
   transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
 }
@@ -554,9 +566,13 @@ select:focus {
 }
 
 /* Shimmer card shine effect */
-.card-shine {
-  position: relative;
-  overflow: hidden;
+/* Layered so Tailwind positioning utilities (e.g. absolute) can override the
+   default `relative` — unlayered rules would otherwise win over utilities. */
+@layer components {
+  .card-shine {
+    position: relative;
+    overflow: hidden;
+  }
 }
 .card-shine::after {
   content: '';
@@ -599,12 +615,14 @@ select:focus {
 /* ─── Premium Responsive Utilities ──────────────────────────── */
 
 /* Minimum touch target size (WCAG 2.5.5) */
-.touch-target {
-  min-height: 44px;
-  min-width: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+@layer components {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 /* Clamp fluid typography */
@@ -616,10 +634,12 @@ select:focus {
 }
 
 /* Safe horizontal scroll without showing scrollbar */
-.scroll-x-hidden {
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+@layer components {
+  .scroll-x-hidden {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
 }
 .scroll-x-hidden::-webkit-scrollbar { display: none; }
 
@@ -651,8 +671,10 @@ select:focus {
   0%   { transform: scale(1); opacity: 0.8; }
   100% { transform: scale(2.2); opacity: 0; }
 }
-.live-ping {
-  position: relative;
+@layer components {
+  .live-ping {
+    position: relative;
+  }
 }
 .live-ping::before {
   content: '';

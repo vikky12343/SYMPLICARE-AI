@@ -39,16 +39,23 @@ export default function Footer() {
         </button>
       )}
 
-      <footer className="bg-gradient-to-br from-[#0a1628] via-[#0c2340] to-[#0a1628] border-t border-white/8">
+      <footer className="relative overflow-hidden bg-gradient-to-br from-[#0a1628] via-[#0c2340] to-[#0a1628] border-t border-white/8">
+        {/* Top accent hairline + ambient glow */}
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#5ba3c4]/40 to-transparent" />
+        <div className="pointer-events-none absolute -top-32 left-1/3 h-72 w-72 rounded-full bg-[#5ba3c4]/6 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 right-1/4 h-64 w-64 rounded-full bg-[#5b5bde]/6 blur-3xl" />
 
         {/* ── Main grid ── */}
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-12 pb-10 md:pt-16 md:pb-14">
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-12 pb-10 md:pt-16 md:pb-14">
+
+          {/* Brand + Nav + Connect share one row on desktop so the full width is used */}
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-8 lg:gap-x-10 gap-y-10 mb-10 md:mb-12">
 
           {/* Brand block — always full-width on mobile */}
-          <div className="mb-10 md:mb-12 pb-8 md:pb-0 border-b border-white/8 md:border-0">
+          <div className="col-span-2 lg:col-span-5 pb-8 lg:pb-0 border-b border-white/8 lg:border-0">
             <Link href="/" className="inline-flex items-center gap-3 group mb-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ba3c4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1628] rounded-xl p-1 -m-1">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#5ba3c4] to-[#5b5bde] flex items-center justify-center flex-shrink-0 shadow-lg group-hover:shadow-[#5ba3c4]/30 transition-shadow">
-                <Image src="/logo2.jpeg" alt="SympliCare AI Logo" width={40} height={40} className="rounded-xl w-full h-full object-cover" />
+              <div className="w-10 h-10 flex items-center justify-center flex-shrink-0">
+                <Image src="/brand/logo-mark.png" alt="" aria-hidden="true" width={40} height={40} className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" />
               </div>
               <span className="font-bold text-white text-base tracking-tight">
                 SympliCare <span className="gradient-text font-black">AI</span>
@@ -70,12 +77,12 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Nav + Connect — 2-col grid on mobile */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-10 mb-10 md:mb-12">
-
             {/* Navigation */}
-            <div>
-              <h4 className="font-bold text-white mb-4 text-[11px] tracking-widest uppercase">Navigation</h4>
+            <div className="col-span-1 lg:col-span-3">
+              <h4 className="font-bold text-white mb-4 text-[11px] tracking-widest uppercase flex items-center gap-2">
+                Navigation
+                <span className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
+              </h4>
               <ul className="space-y-3">
                 {navLinks.map(([href, label]) => (
                   <li key={href}>
@@ -89,8 +96,11 @@ export default function Footer() {
             </div>
 
             {/* Connect */}
-            <div className="col-span-1 md:col-span-2">
-              <h4 className="font-bold text-white mb-4 text-[11px] tracking-widest uppercase">Connect</h4>
+            <div className="col-span-2 sm:col-span-1 lg:col-span-4">
+              <h4 className="font-bold text-white mb-4 text-[11px] tracking-widest uppercase flex items-center gap-2">
+                Connect
+                <span className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
+              </h4>
               <div className="space-y-3">
 
                 <a href="mailto:Partners@symplicare-ai.co.uk" className="flex items-center gap-3 text-slate-400 hover:text-white transition-colors duration-200 group">

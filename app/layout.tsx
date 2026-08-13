@@ -36,9 +36,13 @@ export const metadata: Metadata = {
     telephone: false,
   },
   icons: {
-    icon: "/logo2.jpeg",
-    shortcut: "/logo2.jpeg",
-    apple: "/logo2.jpeg",
+    icon: [
+      { url: "/brand/favicon.ico", sizes: "any" },
+      { url: "/brand/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/brand/logo-mark-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: "/brand/favicon.ico",
+    apple: "/brand/apple-icon.png",
   },
   openGraph: {
     title: "SympliCare AI — Care Home Operations Platform",
@@ -47,11 +51,11 @@ export const metadata: Metadata = {
     siteName: "SympliCare AI",
     images: [
       {
-        url: "/logo2.jpeg",
+        url: "/brand/og-image.png",
         width: 1200,
         height: 630,
         alt: "SympliCare AI - Care Home Operations Platform",
-        type: "image/jpeg",
+        type: "image/png",
       },
     ],
     locale: "en_US",
@@ -61,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SympliCare AI — Care Home Operations Platform",
     description: "Designed for care home managers, shift leads, and compliance teams. SympliCare AI delivers real-time operational visibility, instant alerts, and continuous compliance monitoring.",
-    images: ["/logo2.jpeg"],
+    images: ["/brand/og-image.png"],
     creator: "@SympliCareAI",
   },
   robots: {

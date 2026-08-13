@@ -1,13 +1,13 @@
 import Hero from './components/Hero';
 import Section from './components/Section';
 import ChallengesSection from './components/ChallengesSection';
+import HowItWorksSteps from './components/HowItWorksSteps';
 import DemoShowcase from './components/DemoShowcase';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
   FileText,
   FolderOpen,
-  BarChart3,
   ShieldCheck,
   Target,
   RefreshCw,
@@ -19,22 +19,14 @@ import {
   Sparkles,
   Rocket,
   CheckCircle2,
-  Lock,
-  GitMerge,
-  UploadCloud,
   LayoutDashboard,
   BrainCircuit,
   Building2,
-  Search,
-  Activity,
   ArrowRight,
-  Minus,
-  CheckCheck,
   AlertTriangle,
   Users,
   ClipboardList,
   ShieldAlert,
-  Globe,
   MapPin,
   Code2,
   Palette,
@@ -266,32 +258,7 @@ export default function Home() {
         subheading="Four steps from care delivered to CQC-ready evidence"
         className="bg-white dark:bg-slate-900 text-center"
       >
-        {/* Mobile: horizontal scroll. Desktop: grid */}
-        <div className="flex md:grid md:grid-cols-4 gap-4 md:gap-6 overflow-x-auto scroll-snap-x pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
-          {[
-            { number: '01', title: 'Staff Log in Under 90 Seconds', desc: 'Structured, timestamped, and CQC-ready — not a blank text box. Every entry maps to Safe, Well-Led, or Responsive domains and cross-references Regulations 9, 12, and 17 automatically.', icon: <FileText className="w-7 h-7 text-white" />, color: 'from-[#5ba3c4] to-[#4a8bad]', cqc: 'Safe · Reg 12' },
-            { number: '02', title: 'Data Centralised Instantly', desc: 'No duplicate entry. No chasing paperwork. Everything is organised in one place the moment it is recorded — accessible to the right people, always.', icon: <FolderOpen className="w-7 h-7 text-white" />, color: 'from-[#5b5bde] to-[#3d3d9f]', cqc: 'Well-Led · Reg 17' },
-            { number: '03', title: 'Managers See Everything Live', desc: 'Real-time dashboards surface incidents, compliance gaps, and team activity as they happen — mapped to person-centred care under Regulation 9.', icon: <BarChart3 className="w-7 h-7 text-white" />, color: 'from-[#d16ba0] to-[#b14d80]', cqc: 'Responsive · Reg 9' },
-            { number: '04', title: 'Always CQC-Ready', desc: 'Evidence is continuously built and organised against Regs 9, 12, and 17. When CQC calls, your team opens a dashboard — not a filing cabinet.', icon: <ShieldCheck className="w-7 h-7 text-white" />, color: 'from-[#7c3aed] to-[#6d28d9]', cqc: 'All Domains' },
-          ].map((step, i) => (
-            <div key={i} className="relative group snap-start flex-shrink-0 w-[75vw] sm:w-[60vw] md:w-auto">
-              {i < 3 && <div className="hidden md:block absolute top-12 -right-3 w-6 h-0.5 bg-gradient-to-r from-slate-300 to-slate-100 dark:from-slate-700 dark:to-slate-900 z-10" />}
-              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 text-center h-full hover:shadow-xl hover:-translate-y-2 transition-all duration-300 hover:border-[#5ba3c4]/50 touch-lift card-shine">
-                <div className={`inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br ${step.color} text-white rounded-2xl mb-4 shadow-md group-hover:scale-110 transition-transform duration-300`}>
-                  {step.icon}
-                </div>
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <span className="text-xs font-bold text-slate-400 dark:text-slate-500 tracking-widest uppercase">{step.number}</span>
-                  <span className="text-[9px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-1.5 py-0.5 rounded uppercase tracking-wider">CQC: {step.cqc}</span>
-                </div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-2 leading-snug">{step.title}</h3>
-                <p className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed">{step.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-        {/* Mobile scroll hint */}
-        <p className="text-xs text-slate-400 dark:text-slate-500 text-center mt-3 md:hidden">← Swipe to see all steps →</p>
+        <HowItWorksSteps />
       </Section>
 
       {/* SECTION 5: BUILT WITH INDUSTRY INPUT + IMAGE GALLERY */}
@@ -328,18 +295,18 @@ export default function Home() {
             <div className="grid grid-cols-2 gap-5 animate-fade-right">
               <div className="space-y-5">
                 <div className="relative rounded-2xl overflow-hidden shadow-lg aspect-[4/3] hover:shadow-xl transition-shadow">
-                  <Image src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=500&h=400&fit=crop" alt="Professional consultation" width={500} height={400} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+                  <Image src="/images/hero/communal-dining.jpg" alt="Care worker with residents at a communal table" width={500} height={400} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
                 </div>
                 <div className="relative rounded-2xl overflow-hidden shadow-lg aspect-square hover:shadow-xl transition-shadow">
-                  <Image src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&h=400&fit=crop" alt="Care home team" width={400} height={400} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+                  <Image src="/images/hero/carer-resident-conversation.jpg" alt="Care worker laughing with a resident" width={400} height={400} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
                 </div>
               </div>
               <div className="space-y-5 pt-8">
                 <div className="relative rounded-2xl overflow-hidden shadow-lg aspect-square hover:shadow-xl transition-shadow">
-                  <Image src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&h=400&fit=crop" alt="Healthcare collaboration" width={400} height={400} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+                  <Image src="/images/hero/care-team-support.jpg" alt="Care worker sharing a moment with a resident" width={400} height={400} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
                 </div>
                 <div className="relative rounded-2xl overflow-hidden shadow-lg aspect-[4/3] hover:shadow-xl transition-shadow">
-                  <Image src="https://images.unsplash.com/photo-1614935151651-0bea6508db6b?w=500&h=400&fit=crop" alt="Care operations" width={500} height={400} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+                  <Image src="/images/hero/carer-resident-wheelchair.jpg" alt="Nurse in conversation with a resident using a wheelchair" width={500} height={400} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
                 </div>
               </div>
             </div>
@@ -512,274 +479,6 @@ export default function Home() {
               </div>
             </div>
 
-          </div>
-        </div>
-      </section>
-
-      {/* PRODUCT ROADMAP SECTION */}
-      <section className="py-16 md:py-24 bg-slate-950 relative overflow-hidden">
-        {/* Background effects */}
-        <div className="absolute inset-0 grid-bg opacity-10 pointer-events-none" />
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full bg-emerald-500/5 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] rounded-full bg-[#5ba3c4]/5 blur-3xl pointer-events-none" />
-        <div className="absolute top-1/2 left-0 w-[300px] h-[300px] rounded-full bg-[#5b5bde]/5 blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
-          <div className="text-center mb-10 md:mb-16">
-            <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-xs font-bold tracking-widest text-emerald-400 uppercase mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              Multi-Phase Rollout
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight tracking-tight">
-              Product Roadmap
-            </h2>
-            <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
-              A structured free-to-enterprise journey — delivering immediate compliance value today, scaling with your organisation tomorrow.
-            </p>
-          </div>
-
-          {/* Phase Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
-
-            {/* Phase 1A — Action Closure Tracker */}
-            <div className="group relative bg-white/4 border border-white/10 hover:border-emerald-500/40 rounded-3xl p-5 sm:p-8 transition-all duration-300 hover:bg-white/6 hover:shadow-2xl hover:-translate-y-1">
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent rounded-t-3xl" />
-              {/* Header row */}
-              <div className="flex items-start justify-between mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                  <GitMerge className="w-6 h-6 text-white" />
-                </div>
-                <span className="bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-widest">Free · Phase 1A</span>
-              </div>
-              <h3 className="text-xl font-bold text-white mb-2">Action Closure Tracker</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-7">Track every issued compliance action through a strict, auditable pipeline. The final &ldquo;Closed&rdquo; step is paywalled — the core conversion trigger.</p>
-
-              {/* Pipeline visual */}
-              <div className="space-y-3">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Compliance Pipeline</p>
-                <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
-                  {[
-                    { label: 'Issued', free: true },
-                    { label: 'Identified', free: true },
-                    { label: 'Assigned', free: true },
-                    { label: 'Completed', free: true },
-                    { label: 'Verified', free: true },
-                    { label: 'Closed', free: false },
-                  ].map((step, i, arr) => (
-                    <div key={i} className="flex items-center gap-1.5 sm:gap-2">
-                      <div className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-semibold border w-full justify-center sm:w-auto sm:justify-start ${
-                        !step.free
-                          ? 'bg-amber-500/10 border-amber-500/40 text-amber-400'
-                          : 'bg-white/6 border-white/10 text-slate-300'
-                      }`}>
-                        {!step.free ? <Lock className="w-3 h-3 flex-shrink-0" /> : <CheckCircle2 className="w-3 h-3 text-emerald-400 flex-shrink-0" />}
-                        {step.label}
-                      </div>
-                      {i < arr.length - 1 && <ArrowRight className="w-3 h-3 text-slate-600 flex-shrink-0 hidden sm:block" />}
-                    </div>
-                  ))}
-                </div>
-                <p className="text-[11px] text-amber-400/80 flex items-center gap-1.5 font-medium bg-amber-500/5 border border-amber-500/15 rounded-xl px-3 py-2">
-                  <Lock className="w-3 h-3 flex-shrink-0" /> &ldquo;Closed&rdquo; step requires Pro plan — core conversion prompt
-                </p>
-              </div>
-            </div>
-
-            {/* Phase 1B — Quality & Trend Tracker */}
-            <div className="group relative bg-white/4 border border-white/10 hover:border-emerald-500/40 rounded-3xl p-5 sm:p-8 transition-all duration-300 hover:bg-white/6 hover:shadow-2xl hover:-translate-y-1">
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent rounded-t-3xl" />
-              <div className="flex items-start justify-between mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                  <UploadCloud className="w-6 h-6 text-white" />
-                </div>
-                <span className="bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-widest">Free · Phase 1B</span>
-              </div>
-              <h3 className="text-xl font-bold text-white mb-2">Quality &amp; Trend Tracker</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-7">Upload existing data sheets (Excel or CSV). Automatically calculates variance across operational domains and surfaces drops before they become risks.</p>
-
-              {/* Live variance mockup */}
-              <div className="bg-slate-900/80 border border-white/8 rounded-2xl overflow-hidden">
-                <div className="px-4 py-3 border-b border-white/8 flex items-center gap-2">
-                  <Activity className="w-3.5 h-3.5 text-[#5ba3c4]" />
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Variance Report — Training Completion</span>
-                </div>
-                <div className="p-4 space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs text-slate-400">July 2026</span>
-                    <div className="flex items-center gap-2">
-                      <div className="h-1.5 w-24 bg-emerald-500/20 rounded-full"><div className="h-1.5 w-[95%] bg-emerald-500 rounded-full" /></div>
-                      <span className="text-xs font-bold text-emerald-400">95%</span>
-                    </div>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs text-slate-400">August 2026</span>
-                    <div className="flex items-center gap-2">
-                      <div className="h-1.5 w-24 bg-rose-500/20 rounded-full"><div className="h-1.5 w-[85%] bg-rose-500 rounded-full" /></div>
-                      <span className="text-xs font-bold text-rose-400">85%</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2.5 mt-1">
-                    <AlertTriangle className="w-3.5 h-3.5 text-rose-400 flex-shrink-0" />
-                    <span className="text-[11px] text-rose-300 font-semibold">▼ 10% variance — alert triggered automatically</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Phase 2 — Governance Intelligence */}
-            <div className="group relative bg-white/4 border border-[#5ba3c4]/20 hover:border-[#5ba3c4]/50 rounded-3xl p-5 sm:p-8 transition-all duration-300 hover:bg-white/6 hover:shadow-2xl hover:-translate-y-1">
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#5ba3c4]/60 to-transparent rounded-t-3xl" />
-              <div className="flex items-start justify-between mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5ba3c4] to-[#4a8bad] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                  <LayoutDashboard className="w-6 h-6 text-white" />
-                </div>
-                <span className="bg-[#5ba3c4]/15 border border-[#5ba3c4]/30 text-[#7ec8e3] text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-widest">Pro · Phase 2</span>
-              </div>
-              <h3 className="text-xl font-bold text-white mb-2">Governance Intelligence Platform</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-6">A unified operational dashboard delivering risk-weighted prioritisation metrics, compliance indicators, and continuous evidence readiness monitoring.</p>
-              <ul className="space-y-2.5">
-                {[
-                  { icon: <BarChart3 className="w-3.5 h-3.5" />, label: 'Risk-weighted priority dashboard' },
-                  { icon: <ShieldCheck className="w-3.5 h-3.5" />, label: 'CQC compliance indicators (Regs 9, 12 & 17)' },
-                  { icon: <CheckCheck className="w-3.5 h-3.5" />, label: 'Evidence readiness monitoring — always inspection-ready' },
-                ].map((f, i) => (
-                  <li key={i} className="flex items-center gap-3 text-sm text-slate-300">
-                    <span className="w-7 h-7 rounded-lg bg-[#5ba3c4]/15 text-[#7ec8e3] flex items-center justify-center flex-shrink-0">{f.icon}</span>
-                    {f.label}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Phase 3 & 4 — Advanced AI */}
-            <div className="group relative bg-white/4 border border-[#5b5bde]/20 hover:border-[#5b5bde]/50 rounded-3xl p-5 sm:p-8 transition-all duration-300 hover:bg-white/6 hover:shadow-2xl hover:-translate-y-1">
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#5b5bde]/60 to-transparent rounded-t-3xl" />
-              <div className="flex items-start justify-between mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5b5bde] to-[#3d3d9f] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                  <BrainCircuit className="w-6 h-6 text-white" />
-                </div>
-                <span className="bg-[#5b5bde]/15 border border-[#5b5bde]/30 text-indigo-300 text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-widest">Enterprise · Phase 3 &amp; 4</span>
-              </div>
-              <h3 className="text-xl font-bold text-white mb-2">Advanced AI Layer</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-6">Predictive compliance signalling, automated pattern detection, multi-facility benchmarking, and natural language evidence retrieval at enterprise scale.</p>
-              <ul className="space-y-2.5">
-                {[
-                  { icon: <Activity className="w-3.5 h-3.5" />, label: 'Predictive compliance signalling' },
-                  { icon: <TrendingUp className="w-3.5 h-3.5" />, label: 'Automated pattern detection across facilities' },
-                  { icon: <Building2 className="w-3.5 h-3.5" />, label: 'Multi-facility benchmarking' },
-                  { icon: <Search className="w-3.5 h-3.5" />, label: 'Natural language evidence retrieval' },
-                ].map((f, i) => (
-                  <li key={i} className="flex items-center gap-3 text-sm text-slate-300">
-                    <span className="w-7 h-7 rounded-lg bg-[#5b5bde]/15 text-indigo-300 flex items-center justify-center flex-shrink-0">{f.icon}</span>
-                    {f.label}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Interactive Feature Access Table */}
-          <div className="bg-white/4 border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-            {/* Table header card */}
-            <div className="px-4 sm:px-8 py-5 sm:py-6 border-b border-white/10 bg-white/3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h3 className="text-xl font-bold text-white mb-1">Feature Access by Plan</h3>
-                  <p className="text-sm text-slate-400">30-day free trial — payment details required upfront to minimise day-30 conversion friction.</p>
-                </div>
-                <div className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/25 rounded-xl px-4 py-2.5 self-start sm:self-auto">
-                  <Zap className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                  <span className="text-xs text-amber-300 font-semibold">30-Day Free Trial</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="overflow-x-auto -mx-px">
-              <table className="w-full min-w-[560px]">
-                <thead>
-                  <tr className="border-b border-white/10 bg-white/3">
-                    <th className="text-left px-4 sm:px-8 py-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Feature</th>
-                    <th className="text-center px-3 sm:px-6 py-4 w-20 sm:w-28">
-                      <div className="inline-flex flex-col items-center gap-0.5">
-                        <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Free</span>
-                        <span className="text-[9px] text-slate-600 font-medium hidden sm:block">Phase 1</span>
-                      </div>
-                    </th>
-                    <th className="text-center px-3 sm:px-6 py-4 w-20 sm:w-28">
-                      <div className="inline-flex flex-col items-center gap-0.5">
-                        <span className="text-[11px] font-bold uppercase tracking-widest text-[#7ec8e3]">Pro</span>
-                        <span className="text-[9px] text-slate-600 font-medium hidden sm:block">Phase 2</span>
-                      </div>
-                    </th>
-                    <th className="text-center px-3 sm:px-6 py-4 w-24 sm:w-32">
-                      <div className="inline-flex flex-col items-center gap-0.5">
-                        <span className="text-[11px] font-bold uppercase tracking-widest text-indigo-400">Enterprise</span>
-                        <span className="text-[9px] text-slate-600 font-medium hidden sm:block">Phase 3 &amp; 4</span>
-                      </div>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    { category: 'Phase 1 — Free Acquisition Tools', isHeader: true },
-                    { feature: 'Action Closure Tracker (Issued → Verified)', free: true, pro: true, ent: true },
-                    { feature: 'Action Closure — Closed loop (paywall)', free: false, pro: true, ent: true, locked: true },
-                    { feature: 'Quality & Trend Tracker (Excel / CSV upload)', free: true, pro: true, ent: true },
-                    { feature: 'Automated variance alerts & domain flagging', free: true, pro: true, ent: true },
-                    { category: 'Phase 2 — Governance Intelligence Platform', isHeader: true },
-                    { feature: 'Unified operational dashboard', free: false, pro: true, ent: true },
-                    { feature: 'Risk-weighted compliance indicators', free: false, pro: true, ent: true },
-                    { feature: 'CQC evidence readiness (Regs 9, 12 & 17)', free: false, pro: true, ent: true },
-                    { category: 'Phase 3 & 4 — Advanced AI Layer', isHeader: true },
-                    { feature: 'Predictive compliance signalling', free: false, pro: false, ent: true },
-                    { feature: 'Automated pattern detection', free: false, pro: false, ent: true },
-                    { feature: 'Multi-facility benchmarking', free: false, pro: false, ent: true },
-                    { feature: 'Natural language evidence search', free: false, pro: false, ent: true },
-                  ].map((row, i) => {
-                    if ('isHeader' in row && row.isHeader) {
-                      return (
-                        <tr key={i} className="border-t border-white/8">
-                          <td colSpan={4} className="px-4 sm:px-8 py-2.5 bg-white/3">
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{row.category}</span>
-                          </td>
-                        </tr>
-                      );
-                    }
-                    const r = row as { feature: string; free: boolean; pro: boolean; ent: boolean; locked?: boolean };
-                    return (
-                      <tr key={i} className="border-t border-white/5 hover:bg-white/3 transition-colors group">
-                        <td className="px-4 sm:px-8 py-3 text-xs sm:text-sm text-slate-300 group-hover:text-white transition-colors font-medium">
-                          <div className="flex items-center gap-2">
-                            {r.locked && <Lock className="w-3 h-3 text-amber-400 flex-shrink-0" />}
-                            {r.feature}
-                          </div>
-                        </td>
-                        <td className="text-center px-3 sm:px-6 py-3">
-                          {r.free ? <CheckCircle2 className="text-emerald-400 mx-auto" style={{width:'1.1rem',height:'1.1rem'}} /> : <Minus className="w-4 h-4 text-white/15 mx-auto" />}
-                        </td>
-                        <td className="text-center px-3 sm:px-6 py-3">
-                          {r.pro ? <CheckCircle2 className="text-[#5ba3c4] mx-auto" style={{width:'1.1rem',height:'1.1rem'}} /> : <Minus className="w-4 h-4 text-white/15 mx-auto" />}
-                        </td>
-                        <td className="text-center px-3 sm:px-6 py-3">
-                          {r.ent ? <CheckCircle2 className="text-indigo-400 mx-auto" style={{width:'1.1rem',height:'1.1rem'}} /> : <Minus className="w-4 h-4 text-white/15 mx-auto" />}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Table footer */}
-            <div className="px-4 sm:px-8 py-5 border-t border-white/10 bg-white/3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <p className="text-xs text-slate-500 flex items-center gap-1.5">
-                <Lock className="w-3 h-3 text-amber-400 flex-shrink-0" /> Paywalled features prompt upgrade on day 30 of trial
-              </p>
-              <Link href="/contact" className="btn-gradient text-white px-6 py-2.5 rounded-xl font-semibold text-sm shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all inline-flex items-center gap-2 w-full sm:w-auto justify-center">
-                Start Free Trial <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
           </div>
         </div>
       </section>

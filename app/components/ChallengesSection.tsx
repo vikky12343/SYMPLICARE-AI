@@ -34,10 +34,10 @@ const challenges = [
   },
   {
     number: '02',
-    title: 'Duplicate Data Entry',
-    description: 'Fragmented systems force repeated data entry, increasing errors and admin burden.',
-    tag: 'Operational Drain',
-    severity: 75,
+    title: 'Operational Blind Spots',
+    description: 'Important trends remain hidden across audits, care plans, incidents, training, and multiple systems until someone manually pieces them together.',
+    tag: 'Limited Visibility',
+    severity: 85,
     accent: {
       bg: 'bg-amber-50 dark:bg-amber-950/20',
       border: 'border-amber-200 dark:border-amber-800/40',
@@ -53,16 +53,16 @@ const challenges = [
     },
     icon: (
       <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 8h10M9 12h10M9 16h10M5 8h.01M5 12h.01M5 16h.01" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.4 5.2A9.5 9.5 0 0112 5c5 0 9 4.5 9 7a11 11 0 01-2.4 3.4M6.2 6.7C3.9 8.2 3 10.4 3 12c0 2.5 4 7 9 7a9.6 9.6 0 004.1-.9" />
       </svg>
     ),
   },
   {
     number: '03',
-    title: 'Inspection Stress',
-    description: 'Teams scramble before inspections due to lack of continuous visibility.',
-    tag: 'Audit Pressure',
-    severity: 82,
+    title: 'Audit Lag',
+    description: 'Actions are completed — but not always verified, evidenced, and fully closed.',
+    tag: 'Evidence Gaps',
+    severity: 78,
     accent: {
       bg: 'bg-violet-50 dark:bg-violet-950/20',
       border: 'border-violet-200 dark:border-violet-800/40',
@@ -78,7 +78,32 @@ const challenges = [
     },
     icon: (
       <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-5M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-1 8l2 2 4-4" />
+      </svg>
+    ),
+  },
+  {
+    number: '04',
+    title: 'Administrative Burden',
+    description: 'Hours are spent reviewing information, chasing updates, and preparing evidence instead of supporting residents and leading teams.',
+    tag: 'Time Lost',
+    severity: 80,
+    accent: {
+      bg: 'bg-sky-50 dark:bg-sky-950/20',
+      border: 'border-sky-200 dark:border-sky-800/40',
+      hoverBorder: 'hover:border-sky-400',
+      iconBg: 'bg-sky-100 dark:bg-sky-900/40',
+      iconColor: 'text-sky-600 dark:text-sky-400',
+      iconGlow: 'group-hover:shadow-sky-200',
+      bar: 'bg-sky-500',
+      barTrack: 'bg-sky-100 dark:bg-sky-900/30',
+      tag: 'bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300',
+      number: 'text-sky-200 dark:text-sky-900/60',
+      dot: 'bg-sky-500',
+    },
+    icon: (
+      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M6 2h12M6 22h12M6 2v5a6 6 0 006 6 6 6 0 006-6V2M6 22v-5a6 6 0 016-6 6 6 0 016 6v5" />
       </svg>
     ),
   },
@@ -250,8 +275,8 @@ export default function ChallengesSection() {
             className="lg:col-span-7 relative overflow-hidden rounded-3xl border border-[#d8e9f5] dark:border-white/10 bg-white dark:bg-slate-800 shadow-[0_20px_60px_rgba(15,23,42,0.08)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.4)] min-h-[420px]"
           >
             <Image
-              src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=1400&h=900&fit=crop&q=90"
-              alt="Care professional supporting an elderly resident"
+              src="/images/hero/carer-resident-portrait.jpg"
+              alt="Care professional with a resident seated in a wheelchair"
               fill
               sizes="(max-width: 1024px) 100vw, 58vw"
               className="object-cover object-center transition-transform duration-700 hover:scale-105"

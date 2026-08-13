@@ -59,8 +59,8 @@ export default function MobileNav() {
         <div className="px-6 py-4 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#5ba3c4] to-[#5b5bde] flex items-center justify-center">
-              <Image src="/logo2.jpeg" alt="SympliCare AI Logo" width={32} height={32} className="rounded-lg w-full h-full object-cover" />
+            <div className="w-8 h-8 flex items-center justify-center flex-shrink-0">
+              <Image src="/brand/logo-mark.png" alt="" aria-hidden="true" width={32} height={32} priority className="w-full h-full object-contain" />
             </div>
             <span className="font-bold text-slate-950 dark:text-white text-sm transition-colors">
               SympliCare <span className="text-[#5ba3c4] dark:text-[#77bdda]">AI</span>
@@ -117,8 +117,8 @@ export default function MobileNav() {
         {/* Logo / Branding */}
         <div className="border-b border-slate-200/50 dark:border-white/10 p-6">
           <Link href="/" className="flex items-center gap-3" onClick={() => setIsOpen(false)}>
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#5ba3c4] to-[#5b5bde] flex items-center justify-center">
-              <Image src="/logo2.jpeg" alt="SympliCare AI Logo" width={36} height={36} className="rounded-xl w-full h-full object-cover" />
+            <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
+              <Image src="/brand/logo-mark.png" alt="" aria-hidden="true" width={36} height={36} className="w-full h-full object-contain" />
             </div>
             <span className="font-bold text-slate-950 dark:text-white transition-colors">
               SympliCare <span className="text-[#5ba3c4] dark:text-[#77bdda]">AI</span>

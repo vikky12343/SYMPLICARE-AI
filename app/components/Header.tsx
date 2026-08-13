@@ -54,8 +54,8 @@ export default function Header() {
 
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5ba3c4] focus-visible:ring-offset-2 rounded-xl p-1">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#5ba3c4] to-[#5b5bde] flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
-            <Image src="/logo2.jpeg" alt="SympliCare AI Logo" width={40} height={40} className="rounded-xl w-full h-full object-cover" />
+          <div className="w-10 h-10 flex items-center justify-center flex-shrink-0">
+            <Image src="/brand/logo-mark.png" alt="" aria-hidden="true" width={40} height={40} priority className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" />
           </div>
           <span className="font-bold text-slate-950 dark:text-white text-base tracking-tight transition-colors">
             SympliCare <span className="gradient-text font-black">AI</span>

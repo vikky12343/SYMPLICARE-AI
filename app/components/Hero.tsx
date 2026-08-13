@@ -13,10 +13,10 @@ interface HeroProps {
 }
 
 const slides = [
-  { src: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=800&fit=crop', alt: 'Care team providing support', caption: 'Empowering Care Teams' },
-  { src: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?w=1200&h=800&fit=crop', alt: 'Healthcare professional with elderly patient', caption: 'Compassionate Operations' },
-  { src: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=1200&h=800&fit=crop', alt: 'Digital healthcare dashboard', caption: 'Smart Documentation' },
-  { src: 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1200&h=800&fit=crop', alt: 'Care home operations', caption: 'Simplified Workflows' },
+  { src: '/images/hero/care-team-support.jpg', alt: 'Care worker sharing a moment with a resident', caption: 'Empowering Care Teams' },
+  { src: '/images/hero/carer-resident-wheelchair.jpg', alt: 'Nurse in conversation with a resident using a wheelchair', caption: 'Compassionate Operations' },
+  { src: '/images/hero/carer-resident-conversation.jpg', alt: 'Care worker laughing with a resident', caption: 'Smart Documentation' },
+  { src: '/images/hero/communal-dining.jpg', alt: 'Care worker with residents at a communal table', caption: 'Simplified Workflows' },
 ];
 
 const trustBadges = [

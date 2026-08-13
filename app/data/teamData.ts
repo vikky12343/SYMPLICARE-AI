@@ -12,9 +12,9 @@ export interface TeamMember {
 export const teamData: TeamMember[] = [
   {
     id: "founder",
-    name: "Sarah Mitchell",
+    name: "Aman Sharma",
     role: "Founder & CEO",
-    bio: "Healthcare innovator with 15+ years in digital transformation. Passionate about bridging technology and compassionate care.",
+    bio: "Building the future of connected healthcare through responsible AI and human-centred innovation.",
     photoUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&h=500&fit=crop",
     yearsExp: 15,
     expertiseAreas: ["Healthcare Tech", "Strategy", "Product Vision"],

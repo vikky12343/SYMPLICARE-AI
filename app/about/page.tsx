@@ -254,7 +254,7 @@ export default function About() {
             className="flex items-center gap-3 mb-8 justify-center md:justify-start"
           >
             <div className="h-1 w-12 bg-gradient-to-r from-[#77bdda] to-[#ca86bc] rounded-full" />
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-950 dark:text-white tracking-tight">Founder&apos;s Note</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-950 dark:text-white tracking-tight">A Message from Our Founder</h2>
           </motion.div>
 
           <motion.div 
@@ -276,25 +276,24 @@ export default function About() {
               &ldquo;
             </motion.div>
 
-            <p className="relative z-10 leading-relaxed font-normal text-slate-700 dark:text-slate-300">I started SympliCare after spending time in care homes, watching dedicated teams struggle with fragmented systems that made their jobs harder, not easier.</p>
+            <p className="relative z-10 leading-relaxed font-normal text-slate-700 dark:text-slate-300">Healthcare should never feel confusing, fragmented or difficult to access. That belief inspired me to start SympliCare AI.</p>
 
-            <p className="relative z-10">These professionals are already stretched thin. They don&apos;t need more apps, more dashboards, or more complexity. They need systems that understand their world and fit into it.</p>
+            <p className="relative z-10">Our mission is simple: to bring patients, clinicians and healthcare providers together through intelligent technology that makes healthcare more connected, accessible and efficient.</p>
+
+            <p className="relative z-10">At SympliCare AI, we believe innovation should always serve people. Every decision we make is guided by trust, responsibility and a commitment to improving healthcare experiences and not only through technology, but through meaningful collaboration.</p>
 
             <blockquote className="relative z-10 text-slate-900 dark:text-white italic border-l-4 border-gradient-to-b from-[#77bdda] to-[#ca86bc] pl-6 py-3 font-normal text-base md:text-lg bg-slate-50/70 dark:bg-white/5 rounded-r-2xl shadow-xs">
-              &ldquo;What struck me most wasn’t the technology gaps—it was how much institutional knowledge and context gets lost between shifts, between systems, and between departments.&rdquo;
+              &ldquo;We are building more than a digital platform. We are building a future where better coordination leads to better care for everyone.&rdquo;
             </blockquote>
 
-            <p className="relative z-10">A fall that occurs at night gets documented hours later. Training gets entered manually into three separate systems. Inspection preparation becomes a week of manual file organization.</p>
+            <p className="relative z-10 font-normal text-slate-700 dark:text-slate-300">We believe technology should simplify healthcare, strengthen trust and improve lives.</p>
 
-            <p className="relative z-10">None of these problems exist because of laziness or incompetence. They exist because the tools weren’t designed by people who understand the actual operational reality of care homes.</p>
+            <p className="relative z-10">Thank you for being part of this journey.</p>
 
-            <p className="relative z-10 font-normal text-slate-700 dark:text-slate-300">SympliCare is being built differently. We&apos;re not coming with preconceived solutions. We&apos;re listening first. We&apos;re learning what actually works in practice. And we&apos;re committing to building only what&apos;s truly needed.</p>
-
-            <p className="relative z-10">I believe that care home operations can be simpler, clearer, and more reliable—not through complexity, but through genuine understanding of what your teams face every day.</p>
-
-            <div className="relative z-10 pt-6 border-t border-slate-100 dark:border-white/5 flex flex-col gap-1 w-max">
-              <span className="font-bold text-slate-950 dark:text-white text-lg signature-underline in-view">Vikram Kumar</span>
-              <span className="text-xs text-slate-400 dark:text-slate-500 font-semibold tracking-widest uppercase">Founder, SympliCare AI</span>
+            <div className="relative z-10 pt-6 border-t border-slate-100 dark:border-white/5 flex flex-col gap-1 max-w-xl">
+              <span className="font-bold text-slate-950 dark:text-white text-lg signature-underline in-view w-max">Aman Sharma</span>
+              <span className="text-xs text-slate-400 dark:text-slate-500 font-semibold tracking-widest uppercase">Founder &amp; CEO, SympliCare AI</span>
+              <span className="text-sm text-slate-500 dark:text-slate-400 font-light mt-2">Building the future of connected healthcare through responsible AI and human-centred innovation.</span>
             </div>
           </motion.div>
         </div>
