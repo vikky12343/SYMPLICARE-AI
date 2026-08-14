@@ -47,22 +47,26 @@ export default function TeamMember({ name, role, bio, photoUrl, yearsExp, expert
           />
         </div>
         
-        {/* Years badge */}
-        <div className="absolute top-4 right-4">
-          <span className={`inline-block bg-gradient-to-r ${gradient} text-white px-2.5 py-1 rounded-full text-[10px] font-bold shadow-md`}>
-            {yearsExp}+ Yrs Exp
-          </span>
-        </div>
+        {/* Years badge — only shown where the figure is actually known */}
+        {typeof yearsExp === 'number' && (
+          <div className="absolute top-4 right-4">
+            <span className={`inline-block bg-gradient-to-r ${gradient} text-white px-2.5 py-1 rounded-full text-[10px] font-bold shadow-md`}>
+              {yearsExp}+ Yrs Exp
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Info Section */}
       <div className="flex flex-col flex-1 p-5 pt-1 text-center">
         <div className="mb-2.5">
           <h3 className="text-base font-bold text-slate-900 mb-0.5 leading-tight group-hover:text-[#5ba3c4] transition-colors">{name}</h3>
-          <p className={`text-xs font-semibold bg-gradient-to-r ${gradient} bg-clip-text text-transparent tracking-wide`}>{role}</p>
+          {role && (
+            <p className={`text-xs font-semibold bg-gradient-to-r ${gradient} bg-clip-text text-transparent tracking-wide`}>{role}</p>
+          )}
         </div>
 
-        <p className="text-slate-500 text-xs leading-relaxed mb-4 line-clamp-3 font-light px-1">{bio}</p>
+        {bio && <p className="text-slate-500 text-xs leading-relaxed mb-4 line-clamp-3 font-light px-1">{bio}</p>}
 
         {/* Expertise Tags */}
         <div className="flex flex-wrap gap-1 mt-auto justify-center">

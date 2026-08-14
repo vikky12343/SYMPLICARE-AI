@@ -350,9 +350,15 @@ export default function About() {
 
       {/* TEAM LEADERSHIP */}
       <Section id="team" className="py-20 md:py-28 bg-[#eef7fc]/30 dark:bg-[#0f172a]/20 border-t border-slate-200/50 dark:border-white/10" heading="Meet Our Leadership" subheading="The team building care home solutions with real expertise">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 max-w-7xl mx-auto">
+        {/* Wrap rather than a fixed grid so the final row centres instead of leaving an orphan */}
+        <div className="flex flex-wrap justify-center gap-6 md:gap-8 max-w-7xl mx-auto">
           {teamData.map((member, i) => (
-            <TeamMember key={member.id} {...member} index={i} />
+            <div
+              key={member.id}
+              className="w-full max-w-sm sm:w-[calc(50%-0.75rem)] md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] sm:max-w-none"
+            >
+              <TeamMember {...member} index={i} />
+            </div>
           ))}
         </div>
       </Section>

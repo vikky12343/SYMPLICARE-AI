@@ -1,10 +1,13 @@
 export interface TeamMember {
   id: string;
   name: string;
-  role: string;
-  bio: string;
+  /** Omitted when the person's title has not been supplied. */
+  role?: string;
+  /** Omitted when no bio has been supplied. */
+  bio?: string;
   photoUrl: string;
-  yearsExp: number;
+  /** Years of experience. Only set where the figure is known — the badge is hidden otherwise. */
+  yearsExp?: number;
   expertiseAreas: string[];
   linkedinUrl: string;
 }
@@ -15,39 +18,49 @@ export const teamData: TeamMember[] = [
     name: "Aman Sharma",
     role: "Founder & CEO",
     bio: "Building the future of connected healthcare through responsible AI and human-centred innovation.",
-    photoUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&h=500&fit=crop",
-    yearsExp: 15,
-    expertiseAreas: ["Healthcare Tech", "Strategy", "Product Vision"],
-    linkedinUrl: "https://www.linkedin.com/company/symplicare-ai/",
+    photoUrl: "/images/team/aman-sharma.jpg",
+    expertiseAreas: [
+      "Healthcare Technology",
+      "Strategy",
+      "Product Vision",
+      "Healthcare Innovation",
+      "Business Development",
+    ],
+    linkedinUrl: "https://www.linkedin.com/in/aman-s-b225bb155/",
   },
   {
-    id: "dev",
-    name: "Alex Chen",
-    role: "Lead Developer",
-    bio: "Full-stack engineer specializing in scalable healthcare platforms. 10+ years building robust, secure systems.",
-    photoUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=500&fit=crop",
-    yearsExp: 10,
-    expertiseAreas: ["Full-Stack Dev", "Cloud Architecture", "Security"],
-    linkedinUrl: "https://www.linkedin.com/company/symplicare-ai/",
+    id: "operations",
+    name: "Marriel Johnson",
+    role: "Head of Operations",
+    bio: "Healthcare project and programme strategist specialising in operational excellence, product strategy, and strategic partnerships that accelerate healthcare innovation.",
+    photoUrl: "/images/team/marriel-johnson.jpg",
+    expertiseAreas: ["Operations", "Strategy", "Partnerships", "HealthTech"],
+    linkedinUrl: "https://www.linkedin.com/in/marriel-johnson/",
   },
   {
-    id: "designer",
-    name: "Emma Rodriguez",
-    role: "Head of Design & UX",
-    bio: "Award-winning UX/UI designer with 10+ years crafting intuitive interfaces for healthcare workflows.",
-    photoUrl: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=500&h=500&fit=crop",
-    yearsExp: 10,
-    expertiseAreas: ["UX Strategy", "Accessibility", "User Research"],
-    linkedinUrl: "https://www.linkedin.com/company/symplicare-ai/",
+    // Role, bio, and expertise areas were not provided in the source document.
+    id: "devraj",
+    name: "Dr. Devraj Bikash Das",
+    photoUrl: "/images/team/devraj-bikash-das.jpg",
+    expertiseAreas: [],
+    linkedinUrl: "https://www.linkedin.com/in/dr-devraj-bikash-das-246718211/",
   },
   {
-    id: "qa",
-    name: "James Wilson",
-    role: "QA & Testing Lead",
-    bio: "Meticulous quality assurance specialist. 10+ years ensuring mission-critical systems meet the highest standards.",
-    photoUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&h=500&fit=crop",
-    yearsExp: 10,
-    expertiseAreas: ["Test Automation", "Quality Strategy", "Performance Testing"],
-    linkedinUrl: "https://www.linkedin.com/company/symplicare-ai/",
+    id: "cto",
+    name: "Vikky Kumar",
+    role: "Chief Technology Officer",
+    bio: "Building scalable AI-powered healthcare solutions with expertise in full-stack development, cloud architecture, and AI & ML.",
+    photoUrl: "/images/team/vikky-kumar.jpg",
+    expertiseAreas: ["AI Solutions", "Full-Stack", "Cloud & DevOps", "Architecture", "Tech Strategy"],
+    linkedinUrl: "https://www.linkedin.com/in/vikky-kumar-16b44a164/",
+  },
+  {
+    id: "lead-engineer",
+    name: "Sudhanshu Pandey",
+    role: "Lead Software Engineer",
+    bio: "Building scalable web and mobile platforms with expertise in full-stack development, architecture, and cloud solutions.",
+    photoUrl: "/images/team/sudhanshu-pandey.jpg",
+    expertiseAreas: ["Full-Stack", "React & Node.js", "Mobile Apps", "Cloud & DevOps"],
+    linkedinUrl: "https://www.linkedin.com/in/psudhanshu7/",
   },
 ];
