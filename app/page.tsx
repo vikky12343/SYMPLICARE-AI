@@ -5,6 +5,8 @@ import HowItWorksSteps from './components/HowItWorksSteps';
 import DemoShowcase from './components/DemoShowcase';
 import Image from 'next/image';
 import Link from 'next/link';
+import { teamData } from '@/app/data/teamData';
+import MeetTheTeamLink from './components/MeetTheTeamLink';
 import {
   FileText,
   FolderOpen,
@@ -479,6 +481,48 @@ export default function Home() {
               </div>
             </div>
 
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6.5: LEADERSHIP TEASER — credibility signal placed just before the CTAs */}
+      <section className="py-14 md:py-20 bg-white dark:bg-[#090d16] transition-colors duration-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10 md:mb-14">
+            <div className="inline-flex items-center gap-2 bg-[#ddf2ff] dark:bg-sky-950/40 text-[#5ba3c4] text-xs font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-widest">
+              <Users className="w-3.5 h-3.5" /> The People Behind It
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-4 leading-tight tracking-tight">
+              Clinicians and Engineers, <span className="gradient-text">Side by Side</span>
+            </h2>
+            <p className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed font-light">
+              Practising NHS clinical leadership and public health research sit alongside the engineering — so what we build is safe, compliant, and grounded in real care settings.
+            </p>
+          </div>
+
+          {/* Face row — sourced from the same data as the About page so the two never drift */}
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-8 sm:gap-x-10 md:gap-x-12 mb-10 md:mb-12">
+            {teamData.map((member) => (
+              <div key={member.id} className="flex flex-col items-center text-center w-[132px] sm:w-[148px] group">
+                <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden mb-3 ring-2 ring-slate-100 dark:ring-white/10 group-hover:ring-[#5ba3c4] shadow-md transition-all duration-300">
+                  <Image
+                    src={member.avatarUrl}
+                    alt={member.name}
+                    width={192}
+                    height={192}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <p className="text-sm font-bold text-slate-900 dark:text-white leading-tight">{member.name}</p>
+                {member.role && (
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-snug mt-1 font-light">{member.role}</p>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <MeetTheTeamLink />
           </div>
         </div>
       </section>

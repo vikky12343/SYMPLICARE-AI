@@ -3,7 +3,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Building2, Lock, ShieldCheck, Mail, ArrowUp } from 'lucide-react';
+import { TEAM_SECTION_HREF, scrollToTeamSection } from '@/app/lib/teamSection';
 
 const trustBadges = [
   { icon: <Building2 className="w-3.5 h-3.5" />, label: 'UK Care Homes' },
@@ -11,10 +13,12 @@ const trustBadges = [
   { icon: <ShieldCheck className="w-3.5 h-3.5" />, label: 'Industry Verified' },
 ];
 
-const navLinks = [['/', 'Home'], ['/about', 'About'], ['/careers', 'Careers'], ['/contact', 'Contact']];
+const TEAM_LINK = 'team';
+const navLinks = [['/', 'Home'], ['/about', 'About'], [TEAM_LINK, 'Our Team'], ['/careers', 'Careers'], ['/contact', 'Contact']];
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const pathname = usePathname();
   const [showScrollButton, setShowScrollButton] = useState(false);
 
   useEffect(() => {
@@ -84,14 +88,34 @@ export default function Footer() {
                 <span className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
               </h4>
               <ul className="space-y-3">
-                {navLinks.map(([href, label]) => (
-                  <li key={href}>
-                    <Link href={href} className="text-slate-400 hover:text-white transition-colors duration-200 flex items-center gap-2 group text-sm">
-                      <span className="w-1 h-1 rounded-full bg-[#5ba3c4] group-hover:w-2 transition-all duration-300 flex-shrink-0" />
-                      {label}
-                    </Link>
-                  </li>
-                ))}
+                {navLinks.map(([href, label]) => {
+                  const isTeam = href === TEAM_LINK;
+                  const onTeamPage = isTeam && pathname === '/about';
+                  return (
+                    <li key={href}>
+                      <Link
+                        href={isTeam ? TEAM_SECTION_HREF : href}
+                        // The team link positions the page itself on arrival; Next's own
+                        // scroll to the top would undo it.
+                        scroll={isTeam ? false : undefined}
+                        onClick={
+                          // Already on About, so there is no navigation to carry the request
+                          // — and none would remount the page anyway. Just move down it.
+                          onTeamPage
+                            ? (e) => {
+                                e.preventDefault();
+                                scrollToTeamSection('smooth');
+                              }
+                            : undefined
+                        }
+                        className="text-slate-400 hover:text-white transition-colors duration-200 flex items-center gap-2 group text-sm"
+                      >
+                        <span className="w-1 h-1 rounded-full bg-[#5ba3c4] group-hover:w-2 transition-all duration-300 flex-shrink-0" />
+                        {label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 

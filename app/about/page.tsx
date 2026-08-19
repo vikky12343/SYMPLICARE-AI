@@ -3,9 +3,10 @@
 import Section from '../components/Section';
 import TeamMember from '../components/TeamMember';
 import { teamData } from '@/app/data/teamData';
+import TeamSectionScroll from '../components/TeamSectionScroll';
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
+import { Suspense, useRef, useState, useEffect } from 'react';
 import { 
   HeartHandshake, 
   ShieldCheck, 
@@ -71,6 +72,10 @@ export default function About() {
 
   return (
     <div className="w-full bg-[#f8fcfe] dark:bg-[#090d16] overflow-x-hidden transition-colors duration-300">
+      {/* Reads ?section=team, so it needs a Suspense boundary of its own. */}
+      <Suspense fallback={null}>
+        <TeamSectionScroll />
+      </Suspense>
       
       {/* HERO SECTION */}
       <section 
@@ -349,7 +354,8 @@ export default function About() {
       </Section>
 
       {/* TEAM LEADERSHIP */}
-      <Section id="team" className="py-20 md:py-28 bg-[#eef7fc]/30 dark:bg-[#0f172a]/20 border-t border-slate-200/50 dark:border-white/10" heading="Meet Our Leadership" subheading="The team building care home solutions with real expertise">
+      {/* scroll-mt clears the sticky header when arriving via an #team anchor link */}
+      <Section id="team" className="scroll-mt-24 py-20 md:py-28 bg-[#eef7fc]/30 dark:bg-[#0f172a]/20 border-t border-slate-200/50 dark:border-white/10" heading="Meet Our Leadership" subheading="The team building care home solutions with real expertise">
         {/* Wrap rather than a fixed grid so the final row centres instead of leaving an orphan */}
         <div className="flex flex-wrap justify-center gap-6 md:gap-8 max-w-7xl mx-auto">
           {teamData.map((member, i) => (
